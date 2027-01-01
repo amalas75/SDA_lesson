@@ -142,6 +142,15 @@
                 <div id="overviewSopChips" class="no-print mt-2.5 flex flex-wrap gap-1.5"></div>
               </div>
             </div>
+
+            <div class="mt-5 rounded-xl border border-amber-200/80 bg-[#faf8f4] p-4">
+              <h3 class="text-sm font-bold text-amber-950">교사 진행 공통 팁 (약 3분/요일 기준)</h3>
+              <ul class="muted-text mt-2 list-disc space-y-1 pl-5 text-sm text-stone-700">
+                <li><strong>관찰 질문으로 시작(45초):</strong> “이 구절에서 가장 눈에 띄는 단어·상징은 무엇인가요?”</li>
+                <li><strong>심화 연결 및 토론(90초):</strong> 해석 원칙과 토론 주제를 연결하되, 침묵을 5초 정도 견디며 소감을 이끌어 냅니다.</li>
+                <li><strong>적용 및 요약(45초):</strong> 논쟁을 피하고 ‘나의 삶 속으로’ 한 문장 고백으로 마무리합니다.</li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -209,6 +218,16 @@
             <button type="button" data-open-ref="bible:마 24:15, 16" class="ref-chip ref-bible">마 24:15, 16</button>
             <button type="button" data-open-ref="sop:gc-5-6" class="ref-chip ref-sop">대쟁투 5~6</button>
             <button type="button" data-open-ref="sop:ed-178" class="ref-chip ref-sop">교육 178</button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <p class="text-xs font-bold text-amber-900">원문·참고 바로가기</p>
+          <p class="muted-text mt-1 text-xs text-stone-600">외부 사이트는 보안 정책상 팝업/임베드가 제한될 수 있어 새 탭 열기를 권장합니다.</p>
+          <div class="mt-3 flex flex-col gap-1.5 text-xs">
+            <a href="https://www.adventist.or.kr/channel/bbs/content.php?co_id=ss_lesson_01" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 px-3 py-2 font-semibold text-stone-800 hover:bg-stone-50">교과 원문 페이지 ↗</a>
+            <a href="https://www.adventist.or.kr/channel/bbs/content.php?co_id=bible_01&book=Da&chapter=2" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 px-3 py-2 font-semibold text-stone-800 hover:bg-stone-50">성경: 다니엘 2장 ↗</a>
+            <a href="https://www.adventist.or.kr/channel/bbs/content.php?co_id=egw_writings_01&book=GC" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-stone-200 px-3 py-2 font-semibold text-stone-800 hover:bg-stone-50">예언의 신: 대쟁투(GC) ↗</a>
           </div>
         </div>
       </aside>
@@ -322,7 +341,9 @@
     };
 
     const BOOK_CODE_MAP = [
-      ['단', 'Da'], ['마', 'Mt'], ['살후', '2Th'], ['눅', 'Lk'], ['요', 'Jn'], ['계', 'Rev']
+      ['단', 'Da'], ['마', 'Mt'], ['살후', '2Th'], ['눅', 'Lk'], ['요', 'Jn'], ['계', 'Rev'],
+      ['암', 'Am'], ['신', 'Dt'], ['사', 'Is'], ['행', 'Ac'], ['시', 'Ps'], ['합', 'Hab'],
+      ['벧후', '2Pe'], ['겔', 'Eze'], ['욘', 'Jon'], ['고전', '1Co'], ['살전', '1Th']
     ];
 
     function parseBibleRef(refText) {
@@ -344,46 +365,130 @@
 
     const DAYS_DATA = [
       {
-        day: '일요일', title: '한눈에 보는 역사',
+        day: '일요일', title: '한눈에 보는 역사', date: '12월 27일',
+        verses: ['단 2:28', '계 1:1~3', '암 3:7', '신 29:29'],
         summary: '다니엘 2, 7, 8장의 예언은 특정 시대나 과거·미래에만 국한되지 않고 다니엘의 시대부터 ‘마지막 때’까지 연속되는 역사를 다룹니다.',
-        teachingPoints: ['역사의 큰 줄기를 붙드시는 하나님을 짚습니다.', '다니엘서 내부의 연속성으로 읽도록 안내합니다.'],
-        sop: 'sop:gc-5-6',
-        answer: '역사의 흥망이 우연이 아니라 하나님께서 큰 줄기를 붙들고 계신다는 확신을 얻습니다.'
+        teaching: [
+          '묵시 예언은 호기심을 자극하는 암호표가 아니라, 위기의 시대에 하나님이 자기 백성에게 주시는 계시입니다. 계시록 1:1~3은 예언을 읽고 듣고 지키는 자에게 복이 있다고 선언합니다.',
+          '다니엘 2:28은 “은밀한 것을 나타내시는 이는 하늘에 계신 하나님”이라고 못 박습니다. 예언의 중심은 날짜 계산이 아니라 하나님 주권과 구원의 결말입니다.',
+          '신명기 29:29의 균형을 기억해야 합니다. 감추어진 일은 하나님께 속했으나 드러난 말씀은 순종을 위해 주어졌습니다.'
+        ],
+        teachingPoints: [
+          '역사의 큰 줄기를 붙드시는 하나님을 짚습니다.',
+          '다니엘서 내부의 연속성으로 읽도록 안내합니다.',
+          '날짜 맞추기나 사건 나열 대신 “끝에 누가 이기시는가”로 초점을 옮깁니다.'
+        ],
+        discussionTopic: '묵시 예언을 읽을 때 ‘두려움·음모론’보다 ‘신뢰’가 앞서려면 무엇이 필요할까요?',
+        guideLead: '날짜 맞추기·사건 나열 대신 하나님 주권으로 초점을 옮기고, 계시록 1장의 ‘복’이 지킴에 있음을 짚어 주세요.',
+        guideWarn: '특정 시사·정치 해석이나 음모론으로 흐르면 본문(계 1:3, 단 2:28)으로 되돌리세요.',
+        lifeQuestion: '이번 주 불안이나 두려움이 올라올 때, 소문을 퍼뜨리기보다 하나님께 맡기는 기도 한 문장을 먼저 선택했는가?',
+        sop: 'sop:gc-5-6', note: 'note:1',
+        answer: '역사의 흥망이 우연이 아니라 하나님께서 큰 줄기를 붙들고 계신다는 확신을 얻습니다. 불안할 때 소문보다 기도와 신뢰를 먼저 택하겠습니다.'
       },
       {
-        day: '월요일', title: '예수님의 해석 방식',
+        day: '월요일', title: '예수님의 해석 방식', date: '12월 28일',
+        verses: ['마 24:15, 16', '단 7:15~18', '계 1:20', '사 8:20'],
         summary: '마태복음 24:15, 16에서 예수님은 다니엘의 ‘멸망의 가증한 것’을 마카베오 반란으로 닫지 않으시고 종말적 흐름으로 연결하셨습니다.',
-        teachingPoints: ['과거주의 한계를 점검합니다.', '『각 시대의 대쟁투』 30쪽의 경고와 순종을 나눕니다.'],
+        teaching: [
+          '예수님께서는 다니엘의 예언을 기원전 2세기 과거 사건으로 소진시키지 않으셨습니다. 성경 내부의 연속성과 계시록 1:20·17:15 같은 자기 정의가 해석의 출발점입니다.',
+          '‘성경이 성경을 해석한다’는 원칙은 상징 앞에서 자의적 추측을 막아 줍니다.',
+          '『각 시대의 대쟁투』 30쪽이 전하듯, 경고를 믿고 징조를 마음에 새긴 이들은 위기 속에서도 구원의 길을 찾았습니다.'
+        ],
+        teachingPoints: [
+          '과거주의 한계와 마카베오 반란 배경(주석 [3])을 점검합니다.',
+          '『각 시대의 대쟁투』 30쪽의 경고와 순종을 나눕니다.',
+          '초심자가 성경 찾기에 위축되지 않게 짝꿍·소그룹 찾기로 낮춰 주세요.'
+        ],
+        discussionTopic: '상징과 비유를 ‘임의 해석’하지 않고 성경 안에서 풀어야 하는 이유는 무엇일까요?',
+        guideLead: '“내 생각”보다 성경이 스스로 정의한 상징을 먼저 찾게 하고, 마 24:15~16과 계 1:20을 대조해 주세요.',
+        guideWarn: '성경 구절 찾기에 익숙하지 않은 이들이 주눅 들지 않도록 함께 찾아보는 분위기로 이끄세요.',
+        lifeQuestion: '뉴스나 SNS보다 먼저 성경 본문 안에서 ‘하나님이 지금 말씀하시는 맥락’을 확인하려 했는가?',
         sop: 'sop:gc-30', note: 'note:3',
-        answer: '경고에 순종하며 영적 피난처를 준비하는 것이 중요합니다.'
+        answer: '경고에 순종하며 영적 피난처를 준비하는 것이 중요합니다. 내 추측보다 성경 문맥을 먼저 확인하겠습니다.'
       },
       {
-        day: '화요일', title: '상징의 해석',
-        summary: '묵시 문학의 상징은 성경 본문과 앞뒤 문맥, 기록자의 용례에 따라 확인해야 합니다.',
-        teachingPoints: ['문맥 우선 원칙을 표로 확인합니다.', '자의적 추측을 경계합니다.'],
-        sop: 'sop:gc-5-6',
-        answer: '성령의 조명을 구하며 문맥을 따를 때 진리를 바르게 발견합니다.'
+        day: '화요일', title: '상징의 해석', date: '12월 29일',
+        verses: ['단 2:31~45', '단 7:1~14', '행 17:26~27', '시 46:1~3, 10'],
+        summary: '묵시 문학의 상징은 성경 본문과 앞뒤 문맥, 기록자의 용례에 따라 확인해야 하며, 3) 상징 해석 표(11개)와 함께 다룹니다.',
+        teaching: [
+          '다니엘 2장의 신상과 7장의 네 짐승은 인간 제국이 연속되지만 결국 유한하다는 사실을 보여 줍니다. 사도행전 17:26~27은 시대를 정하시는 분이 하나님이심을 확인합니다.',
+          '시편 46편은 땅이 변하고 산이 흔들리는 상황에서도 “가만히 있어 내가 하나님 됨을 알지어다”라고 권면합니다.',
+          '3) 상징 해석 표 탭의 11개 상징을 함께 펴고 문맥 우선 원칙을 확인하세요.'
+        ],
+        teachingPoints: [
+          '문맥 우선 원칙을 3) 상징 해석 표(11개)로 확인합니다.',
+          '자의적 추측과 과도한 음모론을 경계합니다.',
+          '역사 속 제국의 흥망을 청지기 사명과 소망으로 연결합니다.'
+        ],
+        discussionTopic: '역사 속 제국의 흥망을 보며 개인의 불안이나 조급함을 어떻게 다스릴 수 있을까요?',
+        guideLead: '큰 역사 흐름 속에서 ‘지금 내가 감당할 순종의 자리’를 연결하게 하고, 시편 46편의 평안을 함께 읽어 주세요.',
+        guideWarn: '허무주의(“어차피 끝날 텐데”)로 빠지지 않도록 청지기 사명과 소망으로 마무리하세요.',
+        lifeQuestion: '흔들리는 상황 속에서도 오늘 하루 책임져야 할 가족·직장·교회의 자리에서 성실함을 지켰는가?',
+        sop: 'sop:gc-5-6', note: 'note:2',
+        answer: '성령의 조명을 구하며 문맥을 따를 때 진리를 바르게 발견합니다. 오늘 맡은 자리에서 성실함을 지키겠습니다.'
       },
       {
-        day: '수요일', title: '예언에 관한 바울의 견해',
-        summary: '데살로니가후서 2:3-8에서 바울은 배교와 재림에 이르는 사건들을 역사적 순서로 제시합니다.',
-        teachingPoints: ['이미 성취된 예언이 미성취 예언의 확실성을 보증합니다.'],
-        sop: 'sop:ed-178',
-        answer: '영원의 관점에서 우선순위를 세우게 됩니다.'
+        day: '수요일', title: '예언에 관한 바울의 견해', date: '12월 30일',
+        verses: ['살후 2:3~8', '합 2:1~4', '단 12:4, 9~13', '벧후 3:9~15'],
+        summary: '데살로니가후서 2:3-8에서 바울은 배교와 재림에 이르는 사건들을 역사적 순서로 제시하며 인내와 충성을 촉구합니다.',
+        teaching: [
+          '예언의 성취가 더뎌 보일 때 신자에게 요구되는 핵심은 조급한 추측이 아니라 인내입니다. 하박국 2:4은 “의인은 그의 믿음으로 말미암아 살리라”고 선언합니다.',
+          '베드로후서 3:9은 지체됨이 무능이 아니라 회개를 향한 오래 참음임을 밝힙니다. 『교육』 178쪽이 말하는 ‘예언의 사슬’은 기다림의 이유를 보여 줍니다.',
+          '지식 축적만으로는 긴 기다림을 버틸 수 없으며, 바른 이해는 거룩한 품성과 충성으로 이어져야 합니다.'
+        ],
+        teachingPoints: [
+          '이미 성취된 예언이 미성취 예언의 확실성을 보증함을 짚습니다.',
+          '예언 지식과 인내·충성을 대립시키지 않고 균형을 잡습니다.',
+          '논쟁 분위기가 생기면 온유함과 품성의 열매로 전환합니다.'
+        ],
+        discussionTopic: '예언의 성취를 기다리는 동안 신자의 가장 중요한 태도는 ‘지식’일까요, ‘인내와 충성’일까요?',
+        guideLead: '둘을 대립시키기보다 바른 이해가 인내와 사랑의 실천으로 이어지는지 묻게 하세요.',
+        guideWarn: '교리 자랑이나 논쟁 분위기가 생기면 “이 진리가 우리를 어떻게 더 온유하게 만드는가”로 전환하세요.',
+        lifeQuestion: '예언 지식을 나누는 자리에서 누군가를 이기려 하기보다 더 오래 참고 듣는 태도를 택했는가?',
+        sop: 'sop:ed-178', note: 'note:2',
+        answer: '영원의 관점에서 우선순위를 세우게 됩니다. 더 많이 맞히는 것보다 더 오래 참고 듣는 태도를 택하겠습니다.'
       },
       {
-        day: '목요일', title: '그리스도 중심의 해석',
-        summary: '묵시 예언의 주목적은 구속과 승리를 이루시는 그리스도를 드러내는 데 있습니다.',
-        teachingPoints: ['공포 조장이나 논쟁이 아니라 그리스도께 초점을 맞춥니다.'],
-        sop: 'sop:ct-453',
-        answer: '십자가의 의를 붙들고 담대해집니다.'
+        day: '목요일', title: '그리스도 중심의 해석', date: '12월 31일',
+        verses: ['눅 24:27', '계 14:6~11', '겔 33:1~11', '욘 3:1~10'],
+        summary: '묵시 예언의 주목적은 구속과 승리를 이루시는 그리스도를 드러내는 데 있으며, 경고 기별은 곧 복음적 초대입니다.',
+        teaching: [
+          '부활하신 주님께서 모세와 모든 선지자의 글에서 자기에 관한 성경을 풀어 주셨듯(눅 24:27), 묵시 예언의 중심에도 그리스도가 계십니다.',
+          '에스겔 33:11과 요나서의 니느웨 경고는 심판 예고가 아니라 회개와 구원의 기회를 여는 사랑의 초청입니다.',
+          '『부모와 교사와 학생에게 보내는 권면』 453쪽처럼 그리스도가 중심일 때 예언은 공포가 아니라 소망이 됩니다.'
+        ],
+        teachingPoints: [
+          '공포 조장이나 논쟁이 아니라 그리스도께 초점을 맞춥니다.',
+          '심판·경고 기별이 곧 구원의 초청임을 본문과 연결합니다.',
+          '정죄하는 언어 대신 “우리가 먼저 들은 은혜”라는 1인칭 복수로 정리합니다.'
+        ],
+        discussionTopic: '오늘날 우리가 전해야 할 묵시 예언의 핵심은 ‘경고’인가요, ‘초대(복음)’인가요?',
+        guideLead: '심판·경고 기별이 곧 구원의 초청임을 본문(계 14:6, 겔 33:11)과 연결해 균형을 잡으세요.',
+        guideWarn: '정죄하는 언어 대신 “우리가 먼저 들은 은혜”라는 1인칭 복수 언어로 정리하세요.',
+        lifeQuestion: '누군가를 배제하거나 주눅 들게 하지 않고, 함께 기도하고 초청할 수 있는 한 사람은 누구인가?',
+        sop: 'sop:ct-453', note: 'note:1',
+        answer: '십자가의 의를 붙들고 담대해집니다. 배제와 경고보다 은혜의 초청과 기도로 다가가겠습니다.'
       },
       {
-        day: '금요일', title: '더 깊은 묵상을 위해',
-        summary: '『사도행적』 제57장 ‘계시’와 교회사적 계승을 통해 재림 소망을 되새깁니다.',
-        teachingPoints: ['역사주의 해석의 유산을 정리합니다.'],
+        day: '금요일', title: '더 깊은 묵상을 위해', date: '1월 1일',
+        verses: ['사 8:20', '고전 14:3', '살전 5:19~21', '요 16:13'],
+        summary: '『사도행적』 제57장 ‘계시’와 교회사적 계승을 통해 성경과 『예언의 신』의 조화 및 재림 소망을 되새깁니다.',
+        teaching: [
+          '성경은 언제나 최종적이고 유일한 기준이며, 『예언의 신』(GC, AA, ED, CT)은 성경의 빛을 더 선명하게 비추는 안내자 역할을 합니다.',
+          '데살로니가전서 5:19~21은 예언을 멸시하지 말되 범사에 헤아려 좋은 것을 취하라고 가르치며, 고린도전서 14:3은 덕 세움·권면·위로를 목적으로 삼습니다.',
+          '한 주를 마치며 기억할 핵심은 ‘더 많이 맞히는 것’이 아니라 ‘더 깊이 그리스도를 닮아가는 것’입니다.'
+        ],
+        teachingPoints: [
+          '역사주의 해석의 유산과 주석 [4] 배경을 정리합니다.',
+          '성경이 최종 기준이고 예언의 신은 그 빛을 비추는 보조·안내 역할임을 확인합니다.',
+          '인용문 암송 경쟁 대신 회개와 삶으로 이끄는 구절을 나눕니다.'
+        ],
+        discussionTopic: '『예언의 신』(영감의 말씀)을 성경과 함께 읽을 때 건강한 거리와 존중은 무엇일까요?',
+        guideLead: '성경이 최종 기준이고 예언의 신은 그 빛을 선명하게 비추는 안내 역할임을 확인하고, 고전 14:3의 덕 세움을 강조하세요.',
+        guideWarn: '인용문 암송 경쟁이 아니라 실제 삶과 회개로 이끄는 구절만 나누세요.',
+        lifeQuestion: '“묵시 예언 앞에서 나는 __________을(를) 붙잡고 살아가겠다.” — 한 문장으로 적어 보세요.',
         sop: 'sop:aa-584', note: 'note:4',
-        answer: '성경 자체가 지지하는 해석 원칙을 성도들과 나눕니다.'
+        answer: '성경 자체가 지지하는 해석 원칙을 나누며, 말씀과 은혜 안에서 그리스도를 닮아가는 삶을 살겠습니다.'
       }
     ];
 
@@ -428,28 +533,62 @@
       document.getElementById('notesMattRefHost').innerHTML = makeChipHtml('bible:마 24:15, 16', '마 24:15, 16');
       document.getElementById('overviewSopChips').innerHTML = Object.keys(SOP_CITATIONS).map(k => makeChipHtml(k, SOP_CITATIONS[k].title)).join('');
 
-      document.getElementById('daysContainer').innerHTML = DAYS_DATA.map((d, idx) => `
-        <article class="surface-card rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-serif text-lg font-bold text-stone-900">${d.day} — ${d.title}</h3>
-            <div class="flex flex-wrap gap-1.5">
-              ${d.note ? makeChipHtml(d.note, '주석') : ''}
-              ${makeChipHtml(d.sop, SOP_CITATIONS[d.sop].title)}
+      document.getElementById('daysContainer').innerHTML = DAYS_DATA.map((d, idx) => {
+        const verseChips = (d.verses || []).map(v => makeChipHtml(`bible:${v}`, v)).join('');
+        const teachingParas = (d.teaching || []).map(p => `<p class="mt-1.5 text-sm leading-relaxed text-stone-800">${p}</p>`).join('');
+        return `
+          <article class="surface-card rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" data-search-text="${`${d.day} ${d.title} ${d.summary} ${(d.teaching||[]).join(' ')} ${d.discussionTopic} ${d.guideLead} ${d.guideWarn} ${d.lifeQuestion} ${d.answer}`.replace(/"/g, '&quot;')}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-amber-800">${d.date || ''}</span>
+                <h3 class="font-serif text-lg font-bold text-stone-900">${d.day} — ${d.title}</h3>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${d.note ? makeChipHtml(d.note, '주석') : ''}
+                ${makeChipHtml(d.sop, SOP_CITATIONS[d.sop].title)}
+              </div>
             </div>
-          </div>
-          <p class="muted-text mt-2 text-sm text-stone-700">${d.summary}</p>
-          <div class="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3">
-            <p class="text-xs font-bold text-amber-950">교사용 교수 포인트</p>
-            <ul class="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-stone-800">
-              ${(d.teachingPoints || []).map(pt => `<li>${pt}</li>`).join('')}
-            </ul>
-          </div>
-          <details id="day-details-${idx}" class="mt-3 rounded-xl border border-stone-200 bg-[#faf8f4] p-3">
-            <summary class="cursor-pointer text-xs font-bold text-amber-900">나의 삶 속으로 (성도 관점 답변)</summary>
-            <p class="mt-2 text-sm leading-relaxed text-stone-800">${d.answer}</p>
-          </details>
-        </article>
-      `).join('');
+
+            ${verseChips ? `<div class="mt-2.5 flex flex-wrap items-center gap-1.5"><span class="text-[11px] font-semibold text-stone-500">성경구절:</span>${verseChips}</div>` : ''}
+
+            <p class="muted-text mt-2.5 text-sm text-stone-700">${d.summary}</p>
+
+            <div class="mt-3 rounded-xl border border-stone-200 bg-[#faf8f4] p-3.5">
+              <p class="text-xs font-bold text-stone-800">핵심 본문 해설 (약 3분 교수 분량)</p>
+              ${teachingParas}
+            </div>
+
+            <div class="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/50 p-3.5">
+              <p class="text-xs font-bold text-amber-950">교사용 교수 포인트</p>
+              <ul class="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-stone-800">
+                ${(d.teachingPoints || []).map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-xl border border-sky-200 bg-sky-50/60 p-3.5">
+                <p class="text-xs font-bold text-sky-950">요일별 토론 주제</p>
+                <p class="mt-1 text-sm font-medium leading-relaxed text-stone-800">${d.discussionTopic || ''}</p>
+              </div>
+              <div class="rounded-xl border border-amber-300/80 bg-amber-50/80 p-3.5">
+                <p class="text-xs font-bold text-amber-950">교사 방향 유도 가이드</p>
+                <p class="mt-1 text-xs leading-relaxed text-stone-800"><strong>유도:</strong> ${d.guideLead || ''}</p>
+                <p class="mt-1 text-xs leading-relaxed text-stone-700"><strong>주의:</strong> ${d.guideWarn || ''}</p>
+              </div>
+            </div>
+
+            <div class="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+              <p class="text-xs font-bold text-emerald-950">나의 삶 속으로 (적용 질문)</p>
+              <p class="mt-1 text-sm leading-relaxed text-stone-800">${d.lifeQuestion || ''}</p>
+            </div>
+
+            <details id="day-details-${idx}" class="mt-3 rounded-xl border border-stone-200 bg-[#faf8f4] p-3">
+              <summary class="cursor-pointer text-xs font-bold text-amber-900">나의 삶 속으로 (성도 관점 답변)</summary>
+              <p class="mt-2 text-sm leading-relaxed text-stone-800">${d.answer}</p>
+            </details>
+          </article>
+        `;
+      }).join('');
 
       renderSymbols('');
     }
@@ -556,6 +695,14 @@
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById(`panel-${tab}`).classList.remove('hidden');
       }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#daysContainer article').forEach(card => {
+        const hay = (card.getAttribute('data-search-text') || '').toLowerCase();
+        card.classList.toggle('hidden', !!q && !hay.includes(q));
+      });
     });
 
     document.getElementById('refModalCloseBtn').addEventListener('click', closeRefModal);
