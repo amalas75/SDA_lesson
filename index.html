@@ -66,7 +66,7 @@
   </div>
 
   <script>
-    const CATALOG = {
+    const FALLBACK_CATALOG = {
       '2027-1': {
         title: '위대한 묵시 예언들',
         period: '2027년 1월 ~ 3월 (매주 금요일 오전 9:00 기준)',
@@ -88,6 +88,9 @@
       }
     };
 
+    let CATALOG = FALLBACK_CATALOG;
+    let catalogSourceLabel = '내장 기본 목차';
+
     const yearSelect = document.getElementById('yearSelect');
     const quarterSelect = document.getElementById('quarterSelect');
     const catalogStatus = document.getElementById('catalogStatus');
@@ -108,8 +111,8 @@
 
     function renderCatalog() {
       const key = `${yearSelect.value}-${quarterSelect.value}`;
-      const data = CATALOG[key] || CATALOG['2027-1'];
-      catalogStatus.textContent = `${yearSelect.value}년 ${quarterSelect.value}기 『${data.title}』 · ${data.period}`;
+      const data = CATALOG[key] || FALLBACK_CATALOG['2027-1'];
+      catalogStatus.textContent = `${yearSelect.value}년 ${quarterSelect.value}기 『${data.title}』 · ${data.period} (${catalogSourceLabel})`;
 
       lessonGrid.innerHTML = data.lessons.map((item) => {
         if (item.ready) {
@@ -141,6 +144,22 @@
       }).join('');
     }
 
+    async function loadCatalogJson() {
+      try {
+        const res = await fetch('lessons.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && typeof json === 'object' && Object.keys(json).length > 0) {
+          CATALOG = json;
+          catalogSourceLabel = 'lessons.json 연동됨';
+        }
+      } catch (err) {
+        CATALOG = FALLBACK_CATALOG;
+        catalogSourceLabel = '내장 기본 목차';
+      }
+      renderCatalog();
+    }
+
     yearSelect.addEventListener('change', renderCatalog);
     quarterSelect.addEventListener('change', renderCatalog);
 
@@ -160,6 +179,7 @@
     });
 
     renderCatalog();
+    loadCatalogJson();
   </script>
 </body>
 </html>
